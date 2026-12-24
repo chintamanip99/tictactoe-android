@@ -34,6 +34,7 @@ import io.reactivex.rxjava3.core.Single;
 
 public class MainActivity extends Activity {
     private static final int PAPER = 0xFFFBFDFF, INK = 0xFF1D2A4D, BLUE = 0xFF2453C9, RED = 0xFFC93636;
+    private static final int X_COLOR = 0xFFFF0000, O_COLOR = 0xFF0000FF; // bright red and blue
     private static final int WRAP = LinearLayout.LayoutParams.WRAP_CONTENT;
     private static final int FILL = LinearLayout.LayoutParams.MATCH_PARENT;
 
@@ -178,9 +179,9 @@ public class MainActivity extends Activity {
         boolean myTurn = game.turnUserId != null && game.turnUserId == user.userId;
 
         SpannableStringBuilder who = new SpannableStringBuilder(game.user2Name + " is ");
-        append(who, "x", new ForegroundColorSpan(RED));
+        append(who, "x", new ForegroundColorSpan(X_COLOR));
         who.append(", ").append(game.user1Name).append(" is ");
-        append(who, "o", new ForegroundColorSpan(BLUE));
+        append(who, "o", new ForegroundColorSpan(O_COLOR));
         content.addView(text(who), block(8, 8));
 
         TextView message = text(message(game, isUser2, myTurn));
@@ -207,7 +208,7 @@ public class MainActivity extends Activity {
                 cell.setTypeface(kalam);
                 cell.setIncludeFontPadding(false);
                 cell.setGravity(Gravity.CENTER);
-                cell.setTextColor(mark.equals("x") ? RED : BLUE);
+                cell.setTextColor(mark.equals("x") ? X_COLOR : O_COLOR);
                 cell.setBackgroundColor(PAPER);
                 cell.setContentDescription("Square " + (position + 1) + ": " + (mark.isEmpty() ? "empty" : mark));
                 if (myTurn && mark.isEmpty()) {
