@@ -12,7 +12,7 @@ import java.util.Scanner;
 
 // One helper for every call to the backend. Call it from a background thread.
 public class Api {
-    static final String SERVER = "https://13-222-37-235.sslip.io";
+    static final String SERVER = "http://192.168.29.127:5217";
     private static final String NO_SERVER = "Could not reach the server. Is the backend running?";
 
     static class ApiException extends Exception {
