@@ -131,6 +131,11 @@ public class MainActivity extends Activity {
         top.addView(button("Log out", true, this::logout));
         main.addView(top, block(8, 8));
 
+        // Play against the computer: the game starts at once and you move first
+        main.addView(button("Play computer", false, () -> act("games/computer", null, null)), block(8, 12));
+
+        // Two players: challenge another user by name
+        main.addView(text("Or challenge a player"), block(0, 4));
         LinearLayout form = row();
         EditText opponent = input("Opponent’s username", false);
         form.addView(opponent, new LinearLayout.LayoutParams(0, dp(44), 1));
@@ -160,7 +165,7 @@ public class MainActivity extends Activity {
         if (selected != null) renderGame(selected);
 
         content.addView(heading("Your games", 24), block(20, 12));
-        if (games.isEmpty()) content.addView(text("No games yet. Challenge someone above."));
+        if (games.isEmpty()) content.addView(text("No games yet. Play the computer or challenge someone above."));
 
         for (Game g : games.values()) {
             LinearLayout item = row();
